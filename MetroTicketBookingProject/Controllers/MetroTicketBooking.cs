@@ -11,7 +11,7 @@ namespace MetroTicketBookingProject.Controllers
         public MetroTicketBooking()
         {
             // _ticketRepository = ticketRepository;
-            string connectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=MetroTicketBooking;Integrated Security=True;";
+            string connectionString = @"Data Source=(localdb)//MSSQLLocalDB;Initial Catalog=MetroTicketBooking;Integrated Security=True;";
             _ticketRepository = new TicketRepository(connectionString);
         }
         [HttpPost("CreateTicket")]

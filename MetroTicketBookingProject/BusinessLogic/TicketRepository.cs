@@ -52,21 +52,22 @@ namespace MetroTicketBookingProject.BusinessLogic
 
             using (SqlConnection conn = new SqlConnection(_connectionString))
             {
-                string query = @"INSERT INTO Tickets (PassengerName, [From], [To], TravelDate, Fare) 
-                                 VALUES (@PassengerName, @From, @To, @TravelDate, @Fare)";
+                string query = @"INSERT INTO Tickets (PassengerName, FromStation, ToStation, TravelDate, Fare) VALUES (@PassengerName, @FromStation, @ToStation, @TravelDate, @Fare)";
 
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
                     // Add parameters safely
                     cmd.Parameters.AddWithValue("@PassengerName", ticket.PassengerName ?? (object)DBNull.Value);
-                    cmd.Parameters.AddWithValue("@From", ticket.From ?? (object)DBNull.Value);
-                    cmd.Parameters.AddWithValue("@To", ticket.To ?? (object)DBNull.Value);
+                    cmd.Parameters.AddWithValue("@FromStation", ticket.From ?? (object)DBNull.Value);
+                    cmd.Parameters.AddWithValue("@ToStation", ticket.To ?? (object)DBNull.Value);
                     cmd.Parameters.AddWithValue("@TravelDate", ticket.TravelDate);
                     cmd.Parameters.AddWithValue("@Fare", ticket.Fare);
 
                     conn.Open();
                     cmd.ExecuteNonQuery();
                 }
+                    
+                
             }
         }
     }
